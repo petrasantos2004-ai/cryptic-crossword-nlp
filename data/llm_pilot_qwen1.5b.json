@@ -1,0 +1,1606 @@
+{
+ "disjoint": [
+  {
+   "clue": "Confident swimmer, heading off following attack",
+   "enum": "(8)",
+   "answer": "unafraid",
+   "raw": "SWIMMERAWAY",
+   "pred": "swimmeraway",
+   "len_ok": false
+  },
+  {
+   "clue": "One's pathetic GP coming over all sanctimonious",
+   "enum": "(4)",
+   "answer": "drip",
+   "raw": "SHEPARD",
+   "pred": "shepard",
+   "len_ok": false
+  },
+  {
+   "clue": "Touched gender-fluid fellow setter, making advance",
+   "enum": "(8)",
+   "answer": "fingered",
+   "raw": "SETTLED",
+   "pred": "settled",
+   "len_ok": false
+  },
+  {
+   "clue": "Beast appearing in county briefly",
+   "enum": "(4)",
+   "answer": "oxon",
+   "raw": "TIGER",
+   "pred": "tiger",
+   "len_ok": false
+  },
+  {
+   "clue": "High-flyer in gear change, finally",
+   "enum": "(4)",
+   "answer": "kite",
+   "raw": "TURBOCHARGER",
+   "pred": "turbocharger",
+   "len_ok": false
+  },
+  {
+   "clue": "Hooligan taking a long time with indigestible food",
+   "enum": "(8)",
+   "answer": "roughage",
+   "raw": "BULLSHITTEATER",
+   "pred": "bullshitteater",
+   "len_ok": false
+  },
+  {
+   "clue": "Where, in London, dozens of tradesmen are generous?",
+   "enum": "(5,6)",
+   "answer": "bakerstreet",
+   "raw": "STREETCAR",
+   "pred": "streetcar",
+   "len_ok": false
+  },
+  {
+   "clue": "Unrecognised but no doubt patient",
+   "enum": "(7)",
+   "answer": "invalid",
+   "raw": "MUTANT",
+   "pred": "mutant",
+   "len_ok": false
+  },
+  {
+   "clue": "Battleground contains money from the South",
+   "enum": "(4)",
+   "answer": "gelt",
+   "raw": "BOSTON",
+   "pred": "boston",
+   "len_ok": false
+  },
+  {
+   "clue": "Looking into deepfreeze, proclaim melon is cold inside",
+   "enum": "(10)",
+   "answer": "cryogenics",
+   "raw": "MELONFROZEN",
+   "pred": "melonfrozen",
+   "len_ok": false
+  },
+  {
+   "clue": "Blocking promotion",
+   "enum": "(8)",
+   "answer": "plugging",
+   "raw": "BLOCKADE",
+   "pred": "blockade",
+   "len_ok": true
+  },
+  {
+   "clue": "\"Yield\" as against \"surrender\"",
+   "enum": "(7)",
+   "answer": "concede",
+   "raw": "ESCHERESURE",
+   "pred": "escheresure",
+   "len_ok": false
+  },
+  {
+   "clue": "Dog Star",
+   "enum": "(6)",
+   "answer": "lassie",
+   "raw": "HAARP",
+   "pred": "haarp",
+   "len_ok": false
+  },
+  {
+   "clue": "Musician I love nothing about coming into view, shortly",
+   "enum": "(9)",
+   "answer": "violinist",
+   "raw": "JAZZIST",
+   "pred": "jazzist",
+   "len_ok": false
+  },
+  {
+   "clue": "Phrase otherwise concerning Washington, for example",
+   "enum": "(7)",
+   "answer": "restate",
+   "raw": "WASHINGTONPOST",
+   "pred": "washingtonpost",
+   "len_ok": false
+  },
+  {
+   "clue": "City team has the last word",
+   "enum": "(6)",
+   "answer": "xiamen",
+   "raw": "MANCHESTER UNITED",
+   "pred": "manchesterunited",
+   "len_ok": false
+  },
+  {
+   "clue": "Far too wet to go out; share a drink instead?",
+   "enum": "(3,3,3)",
+   "answer": "teafortwo",
+   "raw": "SHOWERGUYS",
+   "pred": "showerguys",
+   "len_ok": false
+  },
+  {
+   "clue": "Mammal disturbed mallard, duck going round island",
+   "enum": "(9)",
+   "answer": "armadillo",
+   "raw": "PANDA",
+   "pred": "panda",
+   "len_ok": false
+  },
+  {
+   "clue": "Light sack",
+   "enum": "(4)",
+   "answer": "fire",
+   "raw": "BASKET",
+   "pred": "basket",
+   "len_ok": false
+  },
+  {
+   "clue": "Warm embraces attending a musical for children",
+   "enum": "(7)",
+   "answer": "matilda",
+   "raw": "MUSICALS",
+   "pred": "musicals",
+   "len_ok": false
+  },
+  {
+   "clue": "Recall a peer newly created by the sovereign",
+   "enum": "(6)",
+   "answer": "repeal",
+   "raw": "QUEEN",
+   "pred": "queen",
+   "len_ok": false
+  },
+  {
+   "clue": "Perspective provided by early European immigrant",
+   "enum": "(5)",
+   "answer": "angle",
+   "raw": "MIRROR",
+   "pred": "mirror",
+   "len_ok": false
+  },
+  {
+   "clue": "Calming down, stopped taking dodgy Ecstasy with gin",
+   "enum": "(8)",
+   "answer": "quieting",
+   "raw": "SODOMYBUDDHA",
+   "pred": "sodomybuddha",
+   "len_ok": false
+  },
+  {
+   "clue": "Black rhyme for Greene's coloured boy",
+   "enum": "(4)",
+   "answer": "inky",
+   "raw": "BONNIE\ufffd",
+   "pred": "bonnie",
+   "len_ok": false
+  },
+  {
+   "clue": "The facts: old car maker's failure ultimately having a place in time",
+   "enum": "(7)",
+   "answer": "datable",
+   "raw": "CHEVROLET",
+   "pred": "chevrolet",
+   "len_ok": false
+  },
+  {
+   "clue": "Top horse backing onto tail of awfully large rodent",
+   "enum": "(8)",
+   "answer": "capybara",
+   "raw": "MONGOOSEBACK",
+   "pred": "mongooseback",
+   "len_ok": false
+  },
+  {
+   "clue": "Search the bed again for source of provocation",
+   "enum": "(3,3)",
+   "answer": "redrag",
+   "raw": "BEDBATHPROVOCATION",
+   "pred": "bedbathprovocation",
+   "len_ok": false
+  },
+  {
+   "clue": "Style of northern beer, from a southern point of view",
+   "enum": "(4)",
+   "answer": "elan",
+   "raw": "ALENHOR",
+   "pred": "alenhor",
+   "len_ok": false
+  },
+  {
+   "clue": "Deleterious effect of thaw almost drowning border",
+   "enum": "(9)",
+   "answer": "detriment",
+   "raw": "FROSTBITE",
+   "pred": "frostbite",
+   "len_ok": true
+  },
+  {
+   "clue": "Hand down to father's heir?",
+   "enum": "(4,2)",
+   "answer": "passon",
+   "raw": "GRANDFATHER",
+   "pred": "grandfather",
+   "len_ok": false
+  },
+  {
+   "clue": "Noisy celebrations in back bar at the turn of the year",
+   "enum": "(7)",
+   "answer": "revelry",
+   "raw": "MERRYCHRISTMAS",
+   "pred": "merrychristmas",
+   "len_ok": false
+  },
+  {
+   "clue": "Run away to marry East European on the rebound",
+   "enum": "(5)",
+   "answer": "elope",
+   "raw": "TURANIA",
+   "pred": "turania",
+   "len_ok": false
+  },
+  {
+   "clue": "One English monarch who didn't rule the waves",
+   "enum": "(4,6)",
+   "answer": "kingcanute",
+   "raw": "CHARLES I",
+   "pred": "charlesi",
+   "len_ok": false
+  },
+  {
+   "clue": "Confrontation in workplace?",
+   "enum": "(10)",
+   "answer": "opposition",
+   "raw": "ARGYBCONFlict",
+   "pred": "argybconflict",
+   "len_ok": false
+  },
+  {
+   "clue": "Gather live animal",
+   "enum": "(5)",
+   "answer": "amass",
+   "raw": "ZOOVMINE",
+   "pred": "zoovmine",
+   "len_ok": false
+  },
+  {
+   "clue": "Greens back US city, ousting Liberal",
+   "enum": "(5)",
+   "answer": "salad",
+   "raw": "WASHINGTON DC",
+   "pred": "washingtondc",
+   "len_ok": false
+  },
+  {
+   "clue": "Reduce unfilled roads for regular travellers",
+   "enum": "(9)",
+   "answer": "commuters",
+   "raw": "BICYCLING TRAILS",
+   "pred": "bicyclingtrails",
+   "len_ok": false
+  },
+  {
+   "clue": "Daniel and James are favoured",
+   "enum": "(2,4,4,5)",
+   "answer": "inonesgoodbooks",
+   "raw": "DANIEL AND JAMES ARE FAVORED",
+   "pred": "danielandjamesarefavored",
+   "len_ok": false
+  },
+  {
+   "clue": "Express lacking a restaurant car?",
+   "enum": "(4,5)",
+   "answer": "fasttrain",
+   "raw": "SILVERLINX",
+   "pred": "silverlinx",
+   "len_ok": false
+  },
+  {
+   "clue": "Castles in the air?",
+   "enum": "(5)",
+   "answer": "rooks",
+   "raw": "PIZZAZZES",
+   "pred": "pizzazzes",
+   "len_ok": false
+  },
+  {
+   "clue": "A goal at last, after save involving header from Robbie Savage",
+   "enum": "(6)",
+   "answer": "brutal",
+   "raw": "GOALKEEPER",
+   "pred": "goalkeeper",
+   "len_ok": false
+  },
+  {
+   "clue": "Fine act clumsily backfiring in part",
+   "enum": "(5)",
+   "answer": "mulct",
+   "raw": "FAILING",
+   "pred": "failing",
+   "len_ok": false
+  },
+  {
+   "clue": "Dig around radioactive metal that's sticking out",
+   "enum": "(5)",
+   "answer": "proud",
+   "raw": "URANIUM",
+   "pred": "uranium",
+   "len_ok": false
+  },
+  {
+   "clue": "Old catapult tip found in Welsh lake",
+   "enum": "(8)",
+   "answer": "ballista",
+   "raw": "PELVISITE",
+   "pred": "pelvisite",
+   "len_ok": false
+  },
+  {
+   "clue": "Saint and emissary keeping close together",
+   "enum": "(2,6)",
+   "answer": "intandem",
+   "raw": "JOSEPHINE",
+   "pred": "josephine",
+   "len_ok": false
+  },
+  {
+   "clue": "Hard worker making veiled threat to PC?",
+   "enum": "(6)",
+   "answer": "trojan",
+   "raw": "MURDERER",
+   "pred": "murderer",
+   "len_ok": false
+  },
+  {
+   "clue": "Say how one might surrender regularly",
+   "enum": "(6)",
+   "answer": "weekly",
+   "raw": "SURRENDER\u5b9a\u671f",
+   "pred": "surrender",
+   "len_ok": false
+  },
+  {
+   "clue": "Miserable? Cheer up!",
+   "enum": "(9)",
+   "answer": "woebegone",
+   "raw": "GRIMACE",
+   "pred": "grimace",
+   "len_ok": false
+  },
+  {
+   "clue": "To drink loudly, not quietly, is an insult",
+   "enum": "(4)",
+   "answer": "slur",
+   "raw": "BOOZE",
+   "pred": "booze",
+   "len_ok": false
+  },
+  {
+   "clue": "In pre-Rome's constitution they were the rulers",
+   "enum": "(8)",
+   "answer": "emperors",
+   "raw": "PILLARS",
+   "pred": "pillars",
+   "len_ok": false
+  },
+  {
+   "clue": "Mothers the Spanish lady who's in distress",
+   "enum": "(6)",
+   "answer": "damsel",
+   "raw": "MARIA",
+   "pred": "maria",
+   "len_ok": false
+  },
+  {
+   "clue": "A second Caxton, perhaps, and no slowcoach",
+   "enum": "(8)",
+   "answer": "sprinter",
+   "raw": "JACKAINE",
+   "pred": "jackaine",
+   "len_ok": true
+  },
+  {
+   "clue": "Being in a muddle, small daughter is told what to do",
+   "enum": "(10)",
+   "answer": "disordered",
+   "raw": "MOTHER-IN-LAW",
+   "pred": "motherinlaw",
+   "len_ok": false
+  },
+  {
+   "clue": "Keen on people chanting",
+   "enum": "(10)",
+   "answer": "intonation",
+   "raw": "CONVERSATIONIST",
+   "pred": "conversationist",
+   "len_ok": false
+  },
+  {
+   "clue": "Volume about street entertainer's initial complaint",
+   "enum": "(9)",
+   "answer": "gallstone",
+   "raw": "MARTIN LIVES",
+   "pred": "martinlives",
+   "len_ok": false
+  },
+  {
+   "clue": "Stroll round to see the cave-dwellers",
+   "enum": "(6)",
+   "answer": "trolls",
+   "raw": "CAVESIGHT",
+   "pred": "cavesight",
+   "len_ok": false
+  },
+  {
+   "clue": "Let heats decide those who run",
+   "enum": "(8)",
+   "answer": "athletes",
+   "raw": "RUNNING HEATS",
+   "pred": "runningheats",
+   "len_ok": false
+  },
+  {
+   "clue": "What this youngster's mother did?",
+   "enum": "(4,3)",
+   "answer": "bearcub",
+   "raw": "BOTTLED WATER",
+   "pred": "bottledwater",
+   "len_ok": false
+  },
+  {
+   "clue": "Highland birds reportedly became victims",
+   "enum": "(4,4)",
+   "answer": "fellfoul",
+   "raw": "TURKEYS",
+   "pred": "turkeys",
+   "len_ok": false
+  },
+  {
+   "clue": "Freeman's listeners once hiding Prince photo in strip, red-hot?",
+   "enum": "(3,7)",
+   "answer": "poppickers",
+   "raw": "PRINCEHIDEFOXES",
+   "pred": "princehidefoxes",
+   "len_ok": false
+  },
+  {
+   "clue": "Choose chapter during one's light study",
+   "enum": "(6)",
+   "answer": "optics",
+   "raw": "THEORY",
+   "pred": "theory",
+   "len_ok": true
+  },
+  {
+   "clue": "In France I am almost the first priest",
+   "enum": "(6)",
+   "answer": "jesuit",
+   "raw": "PASTEUR",
+   "pred": "pasteur",
+   "len_ok": false
+  },
+  {
+   "clue": "Scottish hero - an expert climber?",
+   "enum": "(7)",
+   "answer": "wallace",
+   "raw": "ROBERT BURNS",
+   "pred": "robertburns",
+   "len_ok": false
+  },
+  {
+   "clue": "Grasping secret societies",
+   "enum": "(5)",
+   "answer": "tongs",
+   "raw": "OMAHAIREES",
+   "pred": "omahairees",
+   "len_ok": false
+  },
+  {
+   "clue": "A little wind from the rear, producing tune",
+   "enum": "(4)",
+   "answer": "aria",
+   "raw": "SWING",
+   "pred": "swing",
+   "len_ok": false
+  },
+  {
+   "clue": "Age and date of birth set up in this kind of shop",
+   "enum": "(6)",
+   "answer": "bodega",
+   "raw": "BIRTHDAY SHOP",
+   "pred": "birthdayshop",
+   "len_ok": false
+  },
+  {
+   "clue": "We throw fit over no trumps in place of clubs",
+   "enum": "(9)",
+   "answer": "wentworth",
+   "raw": "SPITFIRETRICKS",
+   "pred": "spitfiretricks",
+   "len_ok": false
+  },
+  {
+   "clue": "Suave Turk removing clothes, source of annoyance",
+   "enum": "(6)",
+   "answer": "urbane",
+   "raw": "TURKISHAWESHER",
+   "pred": "turkishawesher",
+   "len_ok": false
+  },
+  {
+   "clue": "Continent, not island, shortly to be put in geography book",
+   "enum": "(8)",
+   "answer": "atlantis",
+   "raw": "AFRICA",
+   "pred": "africa",
+   "len_ok": false
+  },
+  {
+   "clue": "Special US agency receiving a jerk's complaint",
+   "enum": "(8)",
+   "answer": "sciatica",
+   "raw": "FBI",
+   "pred": "fbi",
+   "len_ok": false
+  },
+  {
+   "clue": "Cooked with a little brown bread, say",
+   "enum": "(7)",
+   "answer": "braised",
+   "raw": "BAKEDALWAYS",
+   "pred": "bakedalways",
+   "len_ok": false
+  },
+  {
+   "clue": "Better than the usual places I converted",
+   "enum": "(7)",
+   "answer": "special",
+   "raw": "BUNGALOWS",
+   "pred": "bungalows",
+   "len_ok": false
+  },
+  {
+   "clue": "Shakespearean king's mother going up river or down under",
+   "enum": "(6)",
+   "answer": "elinor",
+   "raw": "ELIZABETH",
+   "pred": "elizabeth",
+   "len_ok": false
+  },
+  {
+   "clue": "Excel, getting gold in some sort of sports",
+   "enum": "(7)",
+   "answer": "outdoor",
+   "raw": "OLYMPIAD",
+   "pred": "olympiad",
+   "len_ok": false
+  },
+  {
+   "clue": "Touching displays of regal appreciation",
+   "enum": "(9)",
+   "answer": "accolades",
+   "raw": "MONARCHIES",
+   "pred": "monarchies",
+   "len_ok": false
+  },
+  {
+   "clue": "Finally cut world record?",
+   "enum": "(5)",
+   "answer": "atlas",
+   "raw": "YESAVERAGE",
+   "pred": "yesaverage",
+   "len_ok": false
+  },
+  {
+   "clue": "Overthrow fat obstacle",
+   "enum": "(7)",
+   "answer": "bollard",
+   "raw": "EAGLEPOISE",
+   "pred": "eaglepoise",
+   "len_ok": false
+  },
+  {
+   "clue": "Repeat a passage of writer, a teacher",
+   "enum": "(7)",
+   "answer": "iterate",
+   "raw": "THE WISE MAN'S WORDS",
+   "pred": "thewisemanswords",
+   "len_ok": false
+  },
+  {
+   "clue": "Shorts designed for hill climbing?",
+   "enum": "(6,4)",
+   "answer": "bottomgear",
+   "raw": "BASKERS",
+   "pred": "baskers",
+   "len_ok": false
+  },
+  {
+   "clue": "Group with common ancestry dressed alike finally",
+   "enum": "(5)",
+   "answer": "clade",
+   "raw": "LAGOONS",
+   "pred": "lagoons",
+   "len_ok": false
+  },
+  {
+   "clue": "Keeps money box motionless",
+   "enum": "(5,5)",
+   "answer": "stockstill",
+   "raw": "KEYLOCKED",
+   "pred": "keylocked",
+   "len_ok": false
+  },
+  {
+   "clue": "Actress in capital gaining point for victory over teller of tale",
+   "enum": "(6,6)",
+   "answer": "siennamiller",
+   "raw": "ELIZABETHWINSTON",
+   "pred": "elizabethwinston",
+   "len_ok": false
+  },
+  {
+   "clue": "Excitement created by man overboard?",
+   "enum": "(6)",
+   "answer": "splash",
+   "raw": "SAILOR'S_WOE",
+   "pred": "sailorswoe",
+   "len_ok": false
+  },
+  {
+   "clue": "Dog or blackbird?",
+   "enum": "(6)",
+   "answer": "beagle",
+   "raw": "COCKERPIKE",
+   "pred": "cockerpike",
+   "len_ok": false
+  },
+  {
+   "clue": "Rawness can produce wrong ones",
+   "enum": "(7)",
+   "answer": "answers",
+   "raw": "BUTTERFLY",
+   "pred": "butterfly",
+   "len_ok": false
+  },
+  {
+   "clue": "Article's about first believers",
+   "enum": "(7)",
+   "answer": "theists",
+   "raw": "BIBLESTERS",
+   "pred": "biblesters",
+   "len_ok": false
+  },
+  {
+   "clue": "Flower of Lancashire and Yorkshire neither red nor white?",
+   "enum": "(4)",
+   "answer": "rose",
+   "raw": "LOVETOPAZOELA",
+   "pred": "lovetopazoela",
+   "len_ok": false
+  },
+  {
+   "clue": "Food on the turn?",
+   "enum": "(4)",
+   "answer": "tack",
+   "raw": "PIZZA",
+   "pred": "pizza",
+   "len_ok": false
+  },
+  {
+   "clue": "It's the midwife's business to provide baby's first sister with cot",
+   "enum": "(10)",
+   "answer": "obstetrics",
+   "raw": "MOTHER-IN-LAW",
+   "pred": "motherinlaw",
+   "len_ok": false
+  },
+  {
+   "clue": "Motion that could lead to a fall",
+   "enum": "(2,10)",
+   "answer": "noconfidence",
+   "raw": "GRIPES",
+   "pred": "gripes",
+   "len_ok": false
+  },
+  {
+   "clue": "Deserted area is in a bad way",
+   "enum": "(5)",
+   "answer": "sinai",
+   "raw": "VACANT",
+   "pred": "vacant",
+   "len_ok": false
+  },
+  {
+   "clue": "Fix peg in chair",
+   "enum": "(6)",
+   "answer": "settee",
+   "raw": "CHAIRPeg",
+   "pred": "chairpeg",
+   "len_ok": false
+  },
+  {
+   "clue": "German builder at redeveloped disaster area",
+   "enum": "(7,8)",
+   "answer": "bermudatriangle",
+   "raw": "BERLINER UND ERNEUERTES",
+   "pred": "berlinerunderneuertes",
+   "len_ok": false
+  },
+  {
+   "clue": "Kindling passion prior to deal",
+   "enum": "(8)",
+   "answer": "firewood",
+   "raw": "MATCHED",
+   "pred": "matched",
+   "len_ok": false
+  },
+  {
+   "clue": "Soft butter bought for baby",
+   "enum": "(4)",
+   "answer": "pram",
+   "raw": "BUTTERMILK",
+   "pred": "buttermilk",
+   "len_ok": false
+  },
+  {
+   "clue": "Sherwood's first wood cutter's consumer aid",
+   "enum": "(5,5)",
+   "answer": "steakknife",
+   "raw": "WOODCOIN",
+   "pred": "woodcoin",
+   "len_ok": false
+  },
+  {
+   "clue": "Ideal stage for Pinafore?",
+   "enum": "(5)",
+   "answer": "apron",
+   "raw": "THEATERACE",
+   "pred": "theaterace",
+   "len_ok": false
+  },
+  {
+   "clue": "Beak spoils tart's image",
+   "enum": "(10)",
+   "answer": "magistrate",
+   "raw": "TARTSHOVEL",
+   "pred": "tartshovel",
+   "len_ok": true
+  },
+  {
+   "clue": "What Midas was given, extremely sensibly hidden, so long ago",
+   "enum": "(7,5)",
+   "answer": "donkeysyears",
+   "raw": "MITHRIL",
+   "pred": "mithril",
+   "len_ok": false
+  },
+  {
+   "clue": "Pops one of them in later, so seen after treatment",
+   "enum": "(9)",
+   "answer": "relations",
+   "raw": "TREATMENTPOPS",
+   "pred": "treatmentpops",
+   "len_ok": false
+  }
+ ],
+ "new": [
+  {
+   "clue": "Running with foremost in group in tight form of clothing",
+   "enum": "(9)",
+   "answer": "nightwear",
+   "raw": "JOCKEY\u8863",
+   "pred": "jockey",
+   "len_ok": false
+  },
+  {
+   "clue": "Blooming fast car ?",
+   "enum": "(5)",
+   "answer": "lotus",
+   "raw": "FIREBIRD",
+   "pred": "firebird",
+   "len_ok": false
+  },
+  {
+   "clue": "Charge electronic organ in advance",
+   "enum": "(5)",
+   "answer": "lunge",
+   "raw": "ORGANIZE",
+   "pred": "organize",
+   "len_ok": false
+  },
+  {
+   "clue": "A little grimacer, bickering, biting",
+   "enum": "(7)",
+   "answer": "acerbic",
+   "raw": "GRINACE",
+   "pred": "grinace",
+   "len_ok": true
+  },
+  {
+   "clue": "Breathless director knocking over a dog on road",
+   "enum": "(6)",
+   "answer": "godard",
+   "raw": "JACKASS",
+   "pred": "jackass",
+   "len_ok": false
+  },
+  {
+   "clue": "Peculiarity of Italian cunning brought up earlier",
+   "enum": "(5)",
+   "answer": "trait",
+   "raw": "TURANZA",
+   "pred": "turanza",
+   "len_ok": false
+  },
+  {
+   "clue": "Commanding Officer has trapped wind in foreign capital",
+   "enum": "(5)",
+   "answer": "cairo",
+   "raw": "CAPTAIN",
+   "pred": "captain",
+   "len_ok": false
+  },
+  {
+   "clue": "Like electrons , for example , damaging to pencil",
+   "enum": "(8)",
+   "answer": "leptonic",
+   "raw": "POISONED-pencil",
+   "pred": "poisonedpencil",
+   "len_ok": false
+  },
+  {
+   "clue": "Stop tailless animal breaking into gallery",
+   "enum": "(9)",
+   "answer": "terminate",
+   "raw": "TIGER STOPPED",
+   "pred": "tigerstopped",
+   "len_ok": false
+  },
+  {
+   "clue": "March/April period in Japan is angelic",
+   "enum": "(5)",
+   "answer": "nisan",
+   "raw": "VIRGININE",
+   "pred": "virginine",
+   "len_ok": false
+  },
+  {
+   "clue": "Talk let down by rubbish introduction",
+   "enum": "(6)",
+   "answer": "tattle",
+   "raw": "SPOONFUL",
+   "pred": "spoonful",
+   "len_ok": false
+  },
+  {
+   "clue": "OK on fringes of one tricky green, putter ou t",
+   "enum": "(4,6)",
+   "answer": "fireengine",
+   "raw": "PUTTEROFTOP",
+   "pred": "putteroftop",
+   "len_ok": false
+  },
+  {
+   "clue": "English university band touring New Zealand exhausted, suffering",
+   "enum": "(8)",
+   "answer": "enduring",
+   "raw": "THE STRANGERS",
+   "pred": "thestrangers",
+   "len_ok": false
+  },
+  {
+   "clue": "Staff inspired by workplace camaraderie coming back",
+   "enum": "(4)",
+   "answer": "mace",
+   "raw": "TEAMWORK",
+   "pred": "teamwork",
+   "len_ok": false
+  },
+  {
+   "clue": "Husband in lean-to brewing alcohol",
+   "enum": "(7)",
+   "answer": "ethanol",
+   "raw": "BREWER'S\u59bb\u5b50",
+   "pred": "brewers",
+   "len_ok": true
+  },
+  {
+   "clue": "Almost all pie filling inside lacking energy and without flavour",
+   "enum": "(7)",
+   "answer": "insipid",
+   "raw": "BUTTERMILK",
+   "pred": "buttermilk",
+   "len_ok": false
+  },
+  {
+   "clue": "Tending to go over grass",
+   "enum": "(7)",
+   "answer": "nursing",
+   "raw": "SLOPPING",
+   "pred": "slopping",
+   "len_ok": false
+  },
+  {
+   "clue": "Force using propaganda initially distorted truths",
+   "enum": "(8)",
+   "answer": "upthrust",
+   "raw": "SWAYINGFACTS",
+   "pred": "swayingfacts",
+   "len_ok": false
+  },
+  {
+   "clue": "Tigerish second character in silly comedy becoming live regularly",
+   "enum": "(6)",
+   "answer": "fierce",
+   "raw": "TOMORROW",
+   "pred": "tomorrow",
+   "len_ok": false
+  },
+  {
+   "clue": "Peak with unidentified primate?",
+   "enum": "(4)",
+   "answer": "apex",
+   "raw": "APOCALOPSE",
+   "pred": "apocalopse",
+   "len_ok": false
+  },
+  {
+   "clue": "Firm about communist beliefs",
+   "enum": "(5)",
+   "answer": "credo",
+   "raw": "ALIENS",
+   "pred": "aliens",
+   "len_ok": false
+  },
+  {
+   "clue": "Article undermining fake medicine man",
+   "enum": "(6)",
+   "answer": "shaman",
+   "raw": "SKEPTICALIST",
+   "pred": "skepticalist",
+   "len_ok": false
+  },
+  {
+   "clue": "Helium and phosphorus affected neat hydrocarbon",
+   "enum": "(7)",
+   "answer": "heptane",
+   "raw": "HELIOPHOSPHORINE",
+   "pred": "heliophosphorine",
+   "len_ok": false
+  },
+  {
+   "clue": "Taxing dumber ones works",
+   "enum": "(10)",
+   "answer": "burdensome",
+   "raw": "TAXINGDUERSWORKS",
+   "pred": "taxingduersworks",
+   "len_ok": false
+  },
+  {
+   "clue": "Country sport \u2014 run length around area",
+   "enum": "(5)",
+   "answer": "rural",
+   "raw": "HOCKEY",
+   "pred": "hockey",
+   "len_ok": false
+  },
+  {
+   "clue": "In a state, partitioned \u2013 disquiet",
+   "enum": "(11)",
+   "answer": "trepidation",
+   "raw": "STATEPARTITIONEDDISQUIET",
+   "pred": "statepartitioneddisquiet",
+   "len_ok": false
+  },
+  {
+   "clue": "Driven forward , rugby player screamed when losing yard",
+   "enum": "(9)",
+   "answer": "propelled",
+   "raw": "RUGBYWIRE",
+   "pred": "rugbywire",
+   "len_ok": true
+  },
+  {
+   "clue": "Skintight garment showing body part (back) covered in fat",
+   "enum": "(7)",
+   "answer": "leotard",
+   "raw": "JERSEY",
+   "pred": "jersey",
+   "len_ok": false
+  },
+  {
+   "clue": "Completed song previously recorded with no lead",
+   "enum": "(4)",
+   "answer": "over",
+   "raw": "JESUS HOLLER",
+   "pred": "jesusholler",
+   "len_ok": false
+  },
+  {
+   "clue": "Mate in tree, reportedly",
+   "enum": "(4)",
+   "answer": "pair",
+   "raw": "TWOPOISONEDTREE",
+   "pred": "twopoisonedtree",
+   "len_ok": false
+  },
+  {
+   "clue": "Papal directive to surround Birmingham market area",
+   "enum": "(8)",
+   "answer": "bullring",
+   "raw": "BIRMINGHAM CIRCLE",
+   "pred": "birminghamcircle",
+   "len_ok": false
+  },
+  {
+   "clue": "Study to take place about star",
+   "enum": "(5)",
+   "answer": "deneb",
+   "raw": "STARGAZING",
+   "pred": "stargazing",
+   "len_ok": false
+  },
+  {
+   "clue": "Volatile criminal caught in very short time",
+   "enum": "(10)",
+   "answer": "inconstant",
+   "raw": "JAILBREAKER",
+   "pred": "jailbreaker",
+   "len_ok": false
+  },
+  {
+   "clue": "Darling, show your bum, it\u2019s a special holiday",
+   "enum": "(9)",
+   "answer": "honeymoon",
+   "raw": "EASTERunday",
+   "pred": "easterunday",
+   "len_ok": false
+  },
+  {
+   "clue": "Fleming perhaps excluded from doctor\u2019s field of study",
+   "enum": "(7)",
+   "answer": "physics",
+   "raw": "MORBIDITY",
+   "pred": "morbidity",
+   "len_ok": false
+  },
+  {
+   "clue": "The king governs English island badly",
+   "enum": "(9)",
+   "answer": "sovereign",
+   "raw": "WELSHRAVENLEIGH",
+   "pred": "welshravenleigh",
+   "len_ok": false
+  },
+  {
+   "clue": "Ingredient of soup, a staple food of Italy",
+   "enum": "(5)",
+   "answer": "pasta",
+   "raw": "LIMEUCE",
+   "pred": "limeuce",
+   "len_ok": false
+  },
+  {
+   "clue": "Young bird seal caught",
+   "enum": "(6)",
+   "answer": "cygnet",
+   "raw": "SEALINGIME",
+   "pred": "sealingime",
+   "len_ok": false
+  },
+  {
+   "clue": "Disorder keeping you up at night? Quite the reverse",
+   "enum": "(10)",
+   "answer": "narcolepsy",
+   "raw": "MISFIT",
+   "pred": "misfit",
+   "len_ok": false
+  },
+  {
+   "clue": "Picture foremost of kempers with nickel-iron blade",
+   "enum": "(5-5)",
+   "answer": "flickknife",
+   "raw": "KEMPERSCUTTER",
+   "pred": "kemperscutter",
+   "len_ok": false
+  },
+  {
+   "clue": "Concerned with educational institution on French island",
+   "enum": "(7)",
+   "answer": "runion",
+   "raw": "UNIVERSITE",
+   "pred": "universite",
+   "len_ok": false
+  },
+  {
+   "clue": "Glass , one rolling over and over",
+   "enum": "(7)",
+   "answer": "tumbler",
+   "raw": "ROLLINGBILLARS",
+   "pred": "rollingbillars",
+   "len_ok": false
+  },
+  {
+   "clue": "Terriers at peak fitness on manoeuvres \u2013 leader succeeded",
+   "enum": "(9)",
+   "answer": "airedales",
+   "raw": "TENNESSEE WILSON",
+   "pred": "tennesseewilson",
+   "len_ok": false
+  },
+  {
+   "clue": "It will probably take poker money fair and square",
+   "enum": "(8,5)",
+   "answer": "straightflush",
+   "raw": "PUSHBUTTON",
+   "pred": "pushbutton",
+   "len_ok": false
+  },
+  {
+   "clue": "Dick about in Bible study? That\u2019s not easy!",
+   "enum": "(7)",
+   "answer": "richard",
+   "raw": "DICKINSTUDY",
+   "pred": "dickinstudy",
+   "len_ok": false
+  },
+  {
+   "clue": "Drink clarets in ancient bottles",
+   "enum": "(7)",
+   "answer": "retsina",
+   "raw": "VINOKERIA",
+   "pred": "vinokeria",
+   "len_ok": false
+  },
+  {
+   "clue": "Sweet truism I concocted without trace of acidity",
+   "enum": "(8)",
+   "answer": "tiramisu",
+   "raw": "BUTTERFLY",
+   "pred": "butterfly",
+   "len_ok": false
+  },
+  {
+   "clue": "AI distorts Latin translation \u2013 we like to do things the old way",
+   "enum": "(15)",
+   "answer": "traditionalists",
+   "raw": "EPIGRAMMES",
+   "pred": "epigrammes",
+   "len_ok": false
+  },
+  {
+   "clue": "Transfer to find quiet in a loud setting",
+   "enum": "(6)",
+   "answer": "upload",
+   "raw": "SILENCE",
+   "pred": "silence",
+   "len_ok": false
+  },
+  {
+   "clue": "Takes responsibility for joints",
+   "enum": "(9)",
+   "answer": "shoulders",
+   "raw": "ANKLE",
+   "pred": "ankle",
+   "len_ok": false
+  },
+  {
+   "clue": "Knock back a bit of Aperol, or a bold red",
+   "enum": "(6)",
+   "answer": "barolo",
+   "raw": "STELLECKA",
+   "pred": "stellecka",
+   "len_ok": false
+  },
+  {
+   "clue": "Alien son emptied boxes despite what mom said",
+   "enum": "(8)",
+   "answer": "spaceman",
+   "raw": "ECHOESOMETHING",
+   "pred": "echoesomething",
+   "len_ok": false
+  },
+  {
+   "clue": "Heard lamenting nip from grey parrot climbing plant",
+   "enum": "(7,5)",
+   "answer": "morningglory",
+   "raw": "BIRDSONGPOWDER",
+   "pred": "birdsongpowder",
+   "len_ok": false
+  },
+  {
+   "clue": "I\u2019m being introduced to contemporary music containing minimum of harmony \u2013 this ?",
+   "enum": "(3-3)",
+   "answer": "hiphop",
+   "raw": "JAZZQBOP",
+   "pred": "jazzqbop",
+   "len_ok": false
+  },
+  {
+   "clue": "In brief, I think it might help the police",
+   "enum": "(1-3)",
+   "answer": "efit",
+   "raw": "EIGHTURE",
+   "pred": "eighture",
+   "len_ok": false
+  },
+  {
+   "clue": "Walkers follow this plot of land ignoring cold",
+   "enum": "(4)",
+   "answer": "path",
+   "raw": "TRACKING",
+   "pred": "tracking",
+   "len_ok": false
+  },
+  {
+   "clue": "Senior energy boss upended potty",
+   "enum": "(7)",
+   "answer": "bonkers",
+   "raw": "ELECTRICIAN",
+   "pred": "electrician",
+   "len_ok": false
+  },
+  {
+   "clue": "Wine heist area cuts any transfers",
+   "enum": "(7)",
+   "answer": "tuscany",
+   "raw": "BARTAINEH",
+   "pred": "bartaineh",
+   "len_ok": false
+  },
+  {
+   "clue": "Film wanting new runner SKI SKI[n] (film) minus n (new) 14 Reverend Spooner\u2019s adoring congregation means to raise packet?",
+   "enum": "(8,4)",
+   "answer": "floatingdock",
+   "raw": "THE LORD'S ENEMIES",
+   "pred": "thelordsenemies",
+   "len_ok": false
+  },
+  {
+   "clue": "Succeed where failure embraced by retreating rabble",
+   "enum": "(7)",
+   "answer": "blossom",
+   "raw": "RETREATSFAIL",
+   "pred": "retreatsfail",
+   "len_ok": false
+  },
+  {
+   "clue": "Event location in centre of Dover being used regularly",
+   "enum": "(5)",
+   "answer": "venue",
+   "raw": "DOVER COURT",
+   "pred": "dovercourt",
+   "len_ok": false
+  },
+  {
+   "clue": "Male came, no Viagra initially taken",
+   "enum": "(7)",
+   "answer": "married",
+   "raw": "DRIVER",
+   "pred": "driver",
+   "len_ok": false
+  },
+  {
+   "clue": "Church charged by female over evil material",
+   "enum": "(8)",
+   "answer": "chenille",
+   "raw": "BISHOP'S DAUGHTER",
+   "pred": "bishopsdaughter",
+   "len_ok": false
+  },
+  {
+   "clue": "Creep among penguin chicks",
+   "enum": "(4)",
+   "answer": "inch",
+   "raw": "SNEAKY",
+   "pred": "sneaky",
+   "len_ok": false
+  },
+  {
+   "clue": "Source of light on board that isn\u2019t standard?",
+   "enum": "(5,4)",
+   "answer": "tablelamp",
+   "raw": "LAMPSOURCE",
+   "pred": "lampsource",
+   "len_ok": false
+  },
+  {
+   "clue": "Quietly shifty about King being common",
+   "enum": "(9)",
+   "answer": "pervasive",
+   "raw": "SHUFFLEDIPEG",
+   "pred": "shuffledipeg",
+   "len_ok": false
+  },
+  {
+   "clue": "Overweight visitor briefly hiding one\u2019s military overalls",
+   "enum": "(8)",
+   "answer": "fatigues",
+   "raw": "BROKENARMED",
+   "pred": "brokenarmed",
+   "len_ok": false
+  },
+  {
+   "clue": "Promotion retaining workers? That\u2019s better",
+   "enum": "(5)",
+   "answer": "amend",
+   "raw": "RETENTION",
+   "pred": "retention",
+   "len_ok": false
+  },
+  {
+   "clue": "Inverted , thoroughly",
+   "enum": "(6,3)",
+   "answer": "insideout",
+   "raw": "BACKWARDS",
+   "pred": "backwards",
+   "len_ok": true
+  },
+  {
+   "clue": "Bastard! Butler\u2019s expletive overheard in European city",
+   "enum": "(9)",
+   "answer": "rotterdam",
+   "raw": "BASTARD! BUTLER'S EXCLAM",
+   "pred": "bastardbutlersexclam",
+   "len_ok": false
+  },
+  {
+   "clue": "Sailors out navigating avoid rocks primarily using this",
+   "enum": "(5)",
+   "answer": "sonar",
+   "raw": "LORAN",
+   "pred": "loran",
+   "len_ok": true
+  },
+  {
+   "clue": "Value in might, rowing backwards",
+   "enum": "(5)",
+   "answer": "worth",
+   "raw": "DECKACE",
+   "pred": "deckace",
+   "len_ok": false
+  },
+  {
+   "clue": "One very exhausted climber",
+   "enum": "(3)",
+   "answer": "ivy",
+   "raw": "SLEUTHING",
+   "pred": "sleuthing",
+   "len_ok": false
+  },
+  {
+   "clue": "Noises from Centaurs, for example , where sauce and honey fed to Polyphemus?",
+   "enum": "(8-5)",
+   "answer": "clippetyclops",
+   "raw": "BELLADONNA",
+   "pred": "belladonna",
+   "len_ok": false
+  },
+  {
+   "clue": "Disciple died in this place, guarded by soldier",
+   "enum": "(8)",
+   "answer": "adherent",
+   "raw": "BASILICA",
+   "pred": "basilica",
+   "len_ok": true
+  },
+  {
+   "clue": "When visiting rellies, taking turn about remarkable Square",
+   "enum": "(5)",
+   "answer": "nasik",
+   "raw": "MILKMASTERS",
+   "pred": "milkmasters",
+   "len_ok": false
+  },
+  {
+   "clue": "Current broadcast, watch online",
+   "enum": "(9)",
+   "answer": "airstream",
+   "raw": "BBC\ti\tTV",
+   "pred": "bbcitv",
+   "len_ok": false
+  },
+  {
+   "clue": "United States and Queen Elizabeth II, for example",
+   "enum": "(5,6)",
+   "answer": "oceanliners",
+   "raw": "AMERLONEMA",
+   "pred": "amerlonema",
+   "len_ok": false
+  },
+  {
+   "clue": "Cry out quiet sort\u2019s pronoun",
+   "enum": "(7)",
+   "answer": "clamour",
+   "raw": "THEY'RE",
+   "pred": "theyre",
+   "len_ok": false
+  },
+  {
+   "clue": "Possible element in address for account picked up electronic charges",
+   "enum": "(4,2)",
+   "answer": "careof",
+   "raw": "SILVER",
+   "pred": "silver",
+   "len_ok": true
+  },
+  {
+   "clue": "Horrible ladies man primarily ignored beautiful women",
+   "enum": "(7)",
+   "answer": "naiades",
+   "raw": "TROLL",
+   "pred": "troll",
+   "len_ok": false
+  },
+  {
+   "clue": "Kind of whisky that fly-by-nights take?",
+   "enum": "(6)",
+   "answer": "redeye",
+   "raw": "BLUEROSE",
+   "pred": "bluerose",
+   "len_ok": false
+  },
+  {
+   "clue": "Small fruit in middle of pharynx \u2014 tracheotomy ordered",
+   "enum": "(6,6)",
+   "answer": "cherrytomato",
+   "raw": "APPLETRACHEOTOMY",
+   "pred": "appletracheotomy",
+   "len_ok": false
+  },
+  {
+   "clue": "Self-discipline , over time, displayed innocence",
+   "enum": "(10)",
+   "answer": "continence",
+   "raw": "HONESTY",
+   "pred": "honesty",
+   "len_ok": false
+  },
+  {
+   "clue": "Twisty sliding on trails around Ohio",
+   "enum": "(9)",
+   "answer": "torsional",
+   "raw": "COWBOYTRAILS",
+   "pred": "cowboytrails",
+   "len_ok": false
+  },
+  {
+   "clue": "Befuddle some characters in retro field day",
+   "enum": "(5)",
+   "answer": "addle",
+   "raw": "MATHS",
+   "pred": "maths",
+   "len_ok": true
+  },
+  {
+   "clue": "Fine bannister in a decrepit state",
+   "enum": "(5)",
+   "answer": "frail",
+   "raw": "BRICKS",
+   "pred": "bricks",
+   "len_ok": false
+  },
+  {
+   "clue": "Rear end removed from game meat",
+   "enum": "(6)",
+   "answer": "gammon",
+   "raw": "BONE",
+   "pred": "bone",
+   "len_ok": false
+  },
+  {
+   "clue": "Kay playing tricks \u2013 a time to get going again",
+   "enum": "(4-5)",
+   "answer": "kickstart",
+   "raw": "DAYBREAKING",
+   "pred": "daybreaking",
+   "len_ok": false
+  },
+  {
+   "clue": "Weapon found in bakeries \u2014 a breadknife?",
+   "enum": "(5)",
+   "answer": "sabre",
+   "raw": "BREADKNIFE",
+   "pred": "breadknife",
+   "len_ok": false
+  },
+  {
+   "clue": "Resolute beginning to tackle law-breaking",
+   "enum": "(8)",
+   "answer": "stalwart",
+   "raw": "TENACIOUS",
+   "pred": "tenacious",
+   "len_ok": false
+  },
+  {
+   "clue": "Hard work all for nothing ?",
+   "enum": "(6,2,4)",
+   "answer": "labouroflove",
+   "raw": "FAILURE",
+   "pred": "failure",
+   "len_ok": false
+  },
+  {
+   "clue": "Young woman \u2018s enraged when accommodating Everyman",
+   "enum": "(4)",
+   "answer": "maid",
+   "raw": "ANGELINE",
+   "pred": "angeline",
+   "len_ok": false
+  },
+  {
+   "clue": "Excel in polite society party",
+   "enum": "(5)",
+   "answer": "outdo",
+   "raw": "TENNIS COURT",
+   "pred": "tenniscourt",
+   "len_ok": false
+  },
+  {
+   "clue": "God one wearing the specified tights",
+   "enum": "(9)",
+   "answer": "pantihose",
+   "raw": "CHRISTOPHERINE TIGHTS",
+   "pred": "christopherinetights",
+   "len_ok": false
+  },
+  {
+   "clue": "Past teams go out: penalties on both sides which are often stuck in the top corner",
+   "enum": "(7,6)",
+   "answer": "postagestamps",
+   "raw": "SIXWALLS",
+   "pred": "sixwalls",
+   "len_ok": false
+  },
+  {
+   "clue": "German Christian snubbing Charlie",
+   "enum": "(7)",
+   "answer": "anglian",
+   "raw": "ANTONINE",
+   "pred": "antonine",
+   "len_ok": false
+  },
+  {
+   "clue": "City outing ending in Chicago Illinois held back",
+   "enum": "(7)",
+   "answer": "tripoli",
+   "raw": "CHICAGOOUTING",
+   "pred": "chicagoouting",
+   "len_ok": false
+  },
+  {
+   "clue": "Complains \u2013 horribly sick after dodgy pint",
+   "enum": "(3-5)",
+   "answer": "nitpicks",
+   "raw": "HEARTBREAKER",
+   "pred": "heartbreaker",
+   "len_ok": false
+  },
+  {
+   "clue": "Get rid of Euro and start to suffer difficulties",
+   "enum": "(7)",
+   "answer": "scrapes",
+   "raw": "FAILURE",
+   "pred": "failure",
+   "len_ok": true
+  }
+ ]
+}

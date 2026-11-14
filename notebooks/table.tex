@@ -1,0 +1,18 @@
+\begin{tabular}{lccc}
+\toprule
+Solver & Random & Disjoint & New (2026) \\
+\midrule
+Definition baseline, top-1 & 1.8 {\scriptsize [1.0, 2.6]} & 2.9 {\scriptsize [1.9, 4.0]} & 3.7 {\scriptsize [2.7, 4.6]} \\
+Definition baseline, top-10 & 11.0 {\scriptsize [9.2, 12.8]} & 14.5 {\scriptsize [12.5, 16.5]} & 15.4 {\scriptsize [13.6, 17.3]} \\
+Qwen2.5-1.5B zero-shot (pilot, $n$=100) & -- & 0.0 {\scriptsize [0.0, 0.0]} & 0.0 {\scriptsize [0.0, 0.0]} \\
+\midrule
+T5-base (train=random) & 4.0 {\scriptsize [2.8, 5.3]} & -- & 3.5 {\scriptsize [2.6, 4.5]} \\
+\quad + length filter & 6.1 {\scriptsize [4.6, 7.7]} & -- & 5.8 {\scriptsize [4.6, 7.0]} \\
+T5-base (train=disjoint) & -- & 1.8 {\scriptsize [1.0, 2.6]} & 3.4 {\scriptsize [2.5, 4.4]} \\
+\quad + length filter & -- & 3.4 {\scriptsize [2.3, 4.5]} & 5.8 {\scriptsize [4.6, 7.0]} \\
+\midrule
+Qwen2.5-7B zero-shot ($n$=300) & 0.3 {\scriptsize [0.0, 1.0]} & 1.0 {\scriptsize [0.0, 2.3]} & 1.3 {\scriptsize [0.3, 3.0]} \\
+Qwen2.5-7B few-shot ($n$=300) & 0.3 {\scriptsize [0.0, 1.0]} & 0.0 {\scriptsize [0.0, 0.0]} & 1.0 {\scriptsize [0.0, 2.0]} \\
+Qwen2.5-7B step-by-step ($n$=300) & 0.7 {\scriptsize [0.0, 1.7]} & 0.3 {\scriptsize [0.0, 1.0]} & 0.3 {\scriptsize [0.0, 1.0]} \\
+\bottomrule
+\end{tabular}
