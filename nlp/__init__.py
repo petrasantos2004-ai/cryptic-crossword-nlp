@@ -3,7 +3,7 @@
 """Top-level package for nlp."""
 
 __author__ = """Petra Ponte Dos Santos"""
-__email__ = 'student@example.com'
+__email__ = 'psantos2@tulane.edu'
 __version__ = '0.1.0'
 
 # -*- coding: utf-8 -*-
