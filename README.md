@@ -12,7 +12,7 @@ The final report is `report/final_report.pdf`.
 
 - **Guardian clues** (Rozner et al., 2021): 142,380 clues with a random split and an answer-disjoint split. Downloaded with `nlp dl-data`.
 - **New clues** (Oct–Nov 2026): 1,424 clues scraped from fifteensquared.net with `nlp scrape`, each with the blogger's answer and wordplay explanation; 859 have the definition underlined. Stored in `data/new_clues_labeled.jsonl`.
-- **Wordplay labels**: one main type per new clue, read from the blogger's explanation. The 408 clues used in the held-out experiment were checked by hand; 16 unclear clues are marked `unsure`. Each clue also has a `pure` flag (one device for the whole answer) and a `labelled_by` field.
+- **Wordplay labels**: one main type per new clue, read from the blogger's explanation. The 408 clues used in the held-out experiment were checked by hand; 16 unclear clues are marked `unsure`. Each clue also has a `pure` flag (one device for the whole answer).
 - **Older blog posts** (2012–2020): 46,219 Guardian clues scraped with `python -m nlp.scrape_old`, merged into `data/old_posts.jsonl`. They give a blogger's explanation for 19,982 Guardian training clues, which is what makes it possible to remove one wordplay type from the training data.
 
 ## Solvers
