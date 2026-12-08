@@ -1,5 +1,5 @@
 %
-% CMPS 6730 project milestone, based on the ACL 2020 template provided in the sample project.
+% CMPS 6730 final project report, based on the ACL 2020 template provided in the sample project.
 %
 \documentclass[11pt,a4paper]{article}
 \usepackage[hyperref]{acl2020}
@@ -11,7 +11,7 @@
 \usepackage{microtype}
 \aclfinalcopy
 
-\title{How Well Do Language Models Solve Cryptic Crossword Clues?\\ {\large Project Milestone}}
+\title{How Well Do Language Models Solve Cryptic Crossword Clues?\\ {\large Final Report}}
 
 \author{Petra Ponte Dos Santos \\
   Tulane University / New Orleans, LA \\
@@ -24,42 +24,50 @@
 
 \section{Problem Overview}
 
-A cryptic crossword clue does two jobs at once. One part is a plain definition of the answer, and it almost always sits at the very start or the very end. The rest is wordplay that builds the same answer out of smaller pieces. It might be an anagram, a word hidden inside the clue, a homophone, a reversal, or a few fragments placed together. The number in brackets gives the length of the answer. Setters write these clues to mislead the reader on purpose. Take the clue ``HIJKLMNO (5)''. The letters run from H to O. Saying that out loud gives ``H$_2$O'', so the answer is WATER. We can't get there by reading the clue as a normal sentence, and that is the whole point of a cryptic crossword.
+In order to solve a cryptic crossword, the clues need to be read in two different ways. One part is the answer's ordinary definition, which is normally placed at the very beginning or end of the clue. Then, there is the wordplay part, which builds the same answer again from smaller pieces. Anagrams, words hidden inside the clue, homophones, reversals, or several fragments placed one after another are some of the types of wordplay. The length of an answer is indicated in brackets at the end of the clue. The setters intend the surface reading to mislead the solver, meaning the clue can't usually be solved by reading it as a normal sentence. As an example, the answer to the clue ``HIJKLMNO (5)'' is WATER: the letters run from H to O, which read aloud gives ``H$_2$O'', and therefore WATER.
 
-The task targets the exact areas where language models are weak. These read subword tokens, not letters. Rearranging letters is hard when you never see them one by one. They also follow the surface meaning of a sentence, which in a cryptic clue is usually a trap. The earlier fine tuned models solved only a small share of clues, and they fell apart on answers they had never seen in training \cite{rozner2021decrypting, efrat2021cryptonite}. Models have changed a lot since then. But old clues are also all over the internet now. A high score today could just mean the model memorized them.
+This task is particularly hard for language models to solve. These models don't operate on individual letters but on subword tokens instead, and operations such as rearranging the letters of a word can be very hard. Language models will also easily follow the surface meaning of a clue which is usually a trap in cryptic crossword clues.
 
-This project addresses three questions.
+Earlier experiments on fine-tuned models showed that these were only able to solve a small share of clues with accuracy dropping sharply on answers that weren't seen during training \cite{rozner2021decrypting, efrat2021cryptonite}. The models have changed considerably since then; however, the old clues are now widely available on the internet, and a high score today could simply mean that the model has memorised them.
+
+In this project we address the following three questions:
 \begin{enumerate}
 \item How accurate are current LLMs on cryptic clues, compared with a definition-only baseline and a fine-tuned T5?
-\item Which wordplay types do the models handle well, and which break them?
-\item Does the drop on unseen answers still hold for newer models, and do results hold up on clues published after the models were trained?
+\item Which wordplay types do the models handle well, and which types break them?
+\item Does the drop on unseen answers still hold for newer models, and do the results hold up on clues published after the models were trained?
 \end{enumerate}
 
-In every experiment the input is a clue plus its length, and the output is one answer. A correct result means an exact match, after lowercasing and removing spaces, hyphens and apostrophes.
+In all experiments the input is a clue together with its length, and the output is a single answer. An answer is counted as correct only if it matches the gold answer exactly, after lowercasing and after removing spaces, hyphens and apostrophes.
+
+The main findings can be summarised as follows. A prompted 7B model solves almost no clues, while fine-tuned T5 solves about one clue in twenty, which is only slightly more than a baseline that ignores the wordplay completely. T5 performs best on anagrams and worst on reversals and hidden words. When the anagrams are removed from its training data, its accuracy on anagram clues is roughly halved, which suggests a skill learned from examples of that type rather than general reasoning about letters. Finally, the memorisation gap between the two Guardian splits disappears on the new clues from 2026.
 
 
 \section{Data}
 
-\paragraph{Guardian clues.} The main dataset is the set of 142,380 Guardian clues released by \citet{rozner2021decrypting}. They split it two ways, and both are used. In the random split the clues are shuffled, so the same answer can turn up in training and in test. In the disjoint split that never happens. The difference is bigger than it sounds. In the test sample, 71.4\% of the random split answers also appear somewhere in training, and none of the disjoint ones do. To keep computing time manageable every model was scored on the same fixed sample of 1,000 test clues per split, and the clue IDs were saved so the comparison is fair.
+\paragraph{Guardian clues.} The main dataset is the collection of 142,380 Guardian clues released by \citet{rozner2021decrypting}, which comes with two different splits, and we use both of them. In the random split the clues are shuffled, so that the same answer can appear both in training and in test, whereas in the disjoint split this never happens. The difference between the two splits is larger than it may seem: in our test sample, 71.4\% of the answers of the random split also appear somewhere in the training data, while none of the answers of the disjoint split do. To keep the computing time manageable, all models were scored on the same fixed sample of 1,000 test clues per split, and the clue IDs were saved so that the comparison between the models is fair.
 
-\paragraph{New clues published after the models were trained.} fifteensquared.net is a blog where volunteers post every clue of a daily puzzle, with its answer and an explanation of the wordplay. A scraper was written (\texttt{nlp scrape}) for this blog. The scraper waits two seconds between requests and keeps only daily cryptics from the Guardian, the Independent, the Financial Times and Everyman. Bloggers format their posts differently, and the parser handles the three most common layouts. It handled 50 of the 58 posts from 21 October to 11 November 2026, yielding 1,424 clues. That is more than double the 600 target, and every one of them was published after the models used for testing were trained. In 859 clues the blogger underlined the definition, which provides gold-standard definitions without any extra annotation. Even so, 70.2\% of the new answers also occur as answers somewhere in the Guardian training set, because setters reuse common words. The clues are new, but many answers aren't, which matters when interpreting T5.
+\paragraph{New clues published after the models were trained.} As a source of new clues we used fifteensquared.net, a blog where volunteers post every clue of a daily puzzle together with its answer and an explanation of the wordplay. We wrote a scraper for this blog (\texttt{nlp scrape}) that keeps only the daily cryptics of the Guardian, the Independent, the Financial Times and Everyman.\footnote{The scraper waits two seconds between requests.} As the bloggers format their posts in different ways, the parser handles the three most common layouts; it handled 50 of the 58 posts published between 21 October and 11 November 2026, resulting in 1,424 clues. This is more than twice the target of 600 clues, and every one of them was published after the models used for testing had been trained. In 859 of the clues the blogger underlined the definition, which provides gold definitions without any extra annotation. It should be noted, however, that 70.2\% of the new answers also occur as answers somewhere in the Guardian training set, because setters often reuse common words. The clues are new, but many of the answers are not, and this matters when interpreting the results of T5.
 
+\paragraph{Wordplay labels.} A small script (\texttt{nlp label}) reads the explanation of each blogger and guesses the type of wordplay from keywords, such as an asterisk or the word ``anagram'' for anagrams and ``sounds like'' for homophones. After inspecting a sample of these guesses, we found that about half of them were wrong or incomplete, and therefore all 1,424 clues were labelled again from the explanations of the bloggers, with one main type per clue. The rule follows the outer structure of the clue: an anagram placed inside another word counts as a container, and pieces joined one after another count as a charade, even if one of the pieces is an anagram. Clues that use a single device for the whole answer are in addition marked as \emph{pure}. The labels of the 408 clues guessed as anagram, hidden word or double definition, which are the clues used in the held-out experiment, were checked by hand; for the other 1,016 clues the labels were taken from the explanations without a full manual check. Doubtful parsings were looked up in the comment threads of the blog, and the 16 clues that stayed unclear are marked as unsure and are left out of every per-type result. The final labels disagree with the keyword guesses on 667 of the 1,424 clues, which is almost half. The final counts are charade 572, container 286, anagram 164, other 115 (mostly cryptic definitions), double definition 74, hidden word 67, deletion 60, homophone 36 and reversal 34.
 
-\paragraph{Wordplay labels.} A small script (\texttt{nlp label}) reads each blogger's explanation and guesses the wordplay type from keywords, such as an asterisk or the word ``anagram'' for anagrams and ``sounds like'' for homophones. Right now the guesses are anagram 272, container 264, deletion 259, charade 234, reversal 110, other 94, double definition 80, hidden word 56 and homophone 55. After reviewing a few, about half were wrong or incomplete, so these are treated as drafts. Every label gets checked by hand before anything is reported by type.
+\paragraph{Older blog posts, to label the training clues.} The Guardian training data has no wordplay labels, so removing one type of wordplay from it requires another source of information. With the same scraper we collected 46,219 clues from 105 months of Guardian posts on fifteensquared, from January 2012 to September 2020. Matching these clues to the training split by clue text and answer gives an explanation written by a blogger for 19,982 of the 85,149 training clues of the disjoint split.
+
 
 \section{Method}
 
-Every solver gets the clue plus its enumeration and returns one answer.
+All solvers receive the clue together with its enumeration and return a single answer.
 
+\paragraph{Definition baseline.} This baseline does not take the wordplay into account at all. It takes the first and the last one to three words of the clue as possible definitions, and then lists every WordNet entry \cite{miller1995wordnet} and every training answer of the right length; each candidate is scored by how close its MiniLM embedding \cite{reimers2019sbert} is to the closest possible definition. A candidate gets a small bonus if WordNet lists it as a synonym, and a penalty if it appears word for word in the clue. Anything the other models solve beyond this baseline is therefore solved by more than synonym matching.
 
-\paragraph{Definition baseline} (implemented). 
-This doesn't take the wordplay into account. It takes the first and last one to three words of the clue as possible definitions. Then, it lists every WordNet entry \cite{miller1995wordnet} and every training answer with the right length, and scores each one by how close its MiniLM embedding \cite{reimers2019sbert} is to the closest possible definition. A candidate gets a small bonus if WordNet calls it a synonym, and a penalty if it appears word for word in the clue. Whatever the other models solve on top of this, they solved by doing more than matching synonyms.
+\paragraph{Fine-tuned T5.} T5-base \cite{raffel2020t5} was fine-tuned with Hugging Face \texttt{transformers} and AdamW, with ``\textit{clue} (\textit{enum})'' as input and the answer as target. We trained one model per split, for three epochs on a single free T4 GPU (about forty minutes per split).\footnote{The final runs used Kaggle notebooks and reproduced the milestone numbers exactly.} At test time, beam search returns ten candidates. In the length-filter variant, the highest-ranked candidate with the right length is kept. This setup allows two comparisons: between the two splits, which shows how much T5 relies on memory, and between runs with and without the filter, which shows whether T5 fails at finding the answer or only at counting its letters.
 
-\paragraph{Fine-tuned T5} (run on a free Colab T4). T5-base \cite{raffel2020t5} is fine-tuned with Hugging Face \texttt{transformers} and AdamW on input ``\textit{clue} (\textit{enum})'' and the answer as the target. One model was trained on each split for three epochs on a free Colab GPU, which took about forty minutes per split. At test time beam search gives ten candidates. In the length filter variant the best candidate, with the actual right length, was kept. Comparing the two splits tells how much T5 relies on memory. Comparing with and without the filter says whether it fails at finding the answer or at counting letters.
+\paragraph{Prompted LLMs.} Qwen2.5-7B-Instruct \cite{qwen2025qwen25} was run in 4-bit on the same GPU, on 300 clues from each test set, with greedy decoding. Three prompts were tested: (1) zero-shot, which only asks for the answer; (2) few-shot, which first shows five solved clues written in advance, one per common wordplay type; and (3) step-by-step, which asks the model to find the definition, explain the wordplay and check the letter count before answering. An answer of the wrong length counts as wrong, and we also record how often this happens.
 
-\paragraph{Prompted LLMs} (run on the same Colab GPU).  Qwen2.5-7B-Instruct \cite{qwen2025qwen25} ran in 4 bit on the same GPU, on 300 clues from each test set, with greedy decoding. Three prompts are tested. The zero shot prompt only asks for the answer. The few shot prompt first shows five previously written solved clues, one per common wordplay type. The step by step prompt asks the model to find the definition, explain the wordplay and check the letter count before it answers. An answer with the wrong length counts as wrong, and the number of times that happens is recorded.
+\paragraph{Held-out wordplay types.} The purpose of this experiment is to find out whether T5 learns a general skill, or a skill that is tied to one type of clue. For each of the three types (anagram, hidden word and double definition) two models are trained. The \emph{minus} model never sees a training clue that uses the type anywhere, while the \emph{control} model loses the same number of training clues, picked at random. Both models are tested on the hand-checked pure 2026 clues of that type (113 anagrams, 49 hidden words and 73 double definitions), so that the gap between them shows what the training examples of the type itself were worth. A clue is considered to use a type if the notation of the blogger says so or, for anagrams and hidden words, if a letter check finds the answer spelled out or rearranged in a run of words of the clue. On the hand-checked new clues these rules catch all 164 anagrams and 66 of the 67 hidden words.
 
-\paragraph{Evaluation.} Exact-match accuracy with 95\% bootstrap confidence intervals (1,000 resamples); top-10 accuracy for T5 and the baseline; the length-error rate for LLMs; McNemar's exact test for paired comparisons on the same clues. Baselines: the definition baseline, and the published T5 results of \citet{rozner2021decrypting} as a check on the T5 setup used here.
+Two versions of the training data are used. The \emph{labelled} version contains only the 19,982 training clues with a blog explanation, so that the type of every clue is known, and it covers all three types. The \emph{full} version contains all 85,149 clues but covers only anagrams and hidden words, because double definitions cannot be found without an explanation. Removing a type takes out 16,673 clues for anagrams and 2,604 for hidden words in the full version, and 4,713, 709 and 1,188 clues in the labelled version. All other settings are the same as in the T5 setup described above.
+
+\paragraph{Evaluation.} We report exact-match accuracy with 95\% bootstrap confidence intervals (1,000 resamples), top-10 accuracy for T5 and for the baseline, and the rate of answers of the wrong length for the LLMs; paired comparisons on the same clues use McNemar's exact test. As baselines we use the definition baseline, and the published T5 results of \citet{rozner2021decrypting} as a check on our T5 setup.
 
 \begin{table}[t]
 \centering
@@ -77,57 +85,118 @@ T5 (disjoint) & -- & 1.8 & 3.4 \\
 \quad + length filter & -- & 3.4 & 5.8 \\
 \midrule
 Qwen-7B zero-shot & 0.3 & 1.0 & 1.3 \\
-Qwen-7B few-shot & 0.3 & 0.0 & 1.0 \\
-Qwen-7B step-by-step & 0.7 & 0.3 & 0.3 \\
+Qwen-7B few-shot & 0.3 & 0.3 & 0.7 \\
+Qwen-7B step-by-step & 0.0 & 0.0 & 1.0 \\
 \bottomrule
 \end{tabular}
 \caption{\label{tab:main} Exact-match accuracy (\%). Confidence intervals and the Qwen2.5-1.5B pilot are in Table~\ref{tab:full} (Appendix~\ref{sec:appendix}).}
 \end{table}
 
-\section{Preliminary Experiments and Results}
+\section{Experiments and Results}
 
-Table~\ref{tab:main} shows the results so far.
+The overall results are shown in Table~\ref{tab:main}.
 
-\paragraph{The definition baseline is weak.} 
-The baseline solves 1.8\% of the random split, 2.9\% of the disjoint split and 3.7\% of the new clues. Its intervals overlap across all three. That is expected from a method that cannot memorise anything, and it suggests the new clues are not unusually easy or hard.
+\paragraph{The definition baseline is weak.} The baseline solves 1.8\% of the random split, 2.9\% of the disjoint split and 3.7\% of the new clues, and its confidence intervals overlap for all three. This is to be expected from a method that cannot memorise anything, and it also suggests that the new clues are neither unusually easy nor unusually hard.
 
-\paragraph{Finding the definition is a major bottleneck.} On the 859 new clues with an underlined definition, the baseline was given the true definition instead of letting it guess. Accuracy nearly doubled, from 3.3\% to 6.4\%. The test agrees with that reading, with 30 clues gained, 3 lost and $p<0.001$. What remains is the synonym search itself. Setters pick oblique definitions on purpose, like ``Bird'' for JAY or ``24 hours'' for MONDAY. So spotting the definition is real work, and the error analysis will check how often the LLM gets that step right.
+\paragraph{Finding the definition is a major bottleneck.} For the 859 new clues where the blogger underlined the definition, we ran the baseline once more, but this time it was given the true definition instead of the guessed one. With this change the accuracy went from 3.3\% to 6.4\%, almost twice as much (30 clues were gained and 3 lost, $p<0.001$). The remaining errors come from the synonym search. Most clues still go unsolved even when the definition is known, as setters seldom choose an obvious synonym and the link to the answer is often loose (``Bird'' for JAY, ``24 hours'' for MONDAY). Section~\ref{sec:errors} returns to the definition step and checks how often the models get it right.
 
-\paragraph{T5 still memorises.} Trained and tested on the random split, T5 gets 4.0\%; trained and tested on the disjoint split it gets 1.8\%, less than half, which reproduces the gap \citet{rozner2021decrypting} reported. On the new 2026 clues, however, both T5 models score the same (3.5\% and 3.4\%; 5.8\% each with the length filter). The random-split advantage therefore does not transfer to new clues, even though 70\% of the new answers occur in the training data, which suggests it comes from memorising clue--answer pairs rather than common answer words. The length filter helps everywhere (about +2 points, a 50--90\% relative gain), so T5 often has the right answer among its beams but ranks a wrong-length one first. On the disjoint split T5 barely beats the definition baseline (3.4\% vs.\ 2.9\%, overlapping intervals), and its top-10 accuracy there (6.2\%) is well below the baseline's (14.5\%). These are 3-epoch models whose training loss was still falling, so longer training (planned for the final report) may raise them.
+\paragraph{T5 still memorises.} On the random split, T5 reaches 4.0\%. On the disjoint split this drops to 1.8\%. A gap of similar size was reported by \citet{rozner2021decrypting}. On the new 2026 clues, however, both T5 models obtain the same score (3.5\% and 3.4\%; 5.8\% each with the length filter). The advantage of the random split therefore does not transfer to new clues, even though 70\% of the new answers occur in the training data, which suggests that it comes from memorising clue--answer pairs rather than common answer words. The length filter helps in all cases (about +2 points, a relative gain of 50--90\%), so T5 often has the right answer among its beams but ranks a candidate of the wrong length first. On the disjoint split T5 barely beats the definition baseline (3.4\% vs.\ 2.9\%, overlapping intervals), and its top-10 accuracy there (6.2\%) is well below that of the baseline (14.5\%). It should be noted that these are 3-epoch models whose training loss was still falling; longer training was planned but did not fit in the GPU time available, so the numbers reported here are a lower bound for T5.
 
-\paragraph{The LLM ignores the letter count.} Qwen2.5-7B solves almost nothing, between 0\% and 1.3\% across all prompts and test sets. That is worse than the baseline and worse than T5. Most of its answers don't even have the right number of letters, between 74\% and 82\% of them. The step by step prompt tells it to check the count, and it still does no better than zero shot. A smaller 1.5B model did worse again, with 0 out of 200 correct and over 90\% wrong length answers. Models this size do not treat the length as a constraint at all. This suggests that working at the level of letters is the core problem. It also means the old versus new comparison for LLMs tells us nothing yet. A stronger model is needed first.
+\paragraph{The LLM ignores the letter count.} Qwen2.5-7B solves almost nothing, between 0\% and 1.3\% across all prompts and test sets, which is worse than both the baseline and T5. Between 74\% and 81\% of its answers do not even have the right number of letters. Although the step-by-step prompt tells the model to check the count, it does no better than the zero-shot prompt. A smaller 1.5B model did even worse, with 0 out of 200 correct and more than 90\% of the answers of the wrong length. Models of this size thus do not treat the length as a constraint at all, which suggests that working at the level of letters is the core problem. This also means that, for the LLMs, the comparison between old and new clues does not tell us anything yet; such a comparison needs a stronger model, which was out of reach on free hardware.
 
-
-\begin{figure}[!h]
+\begin{table}[t]
 \centering
-\includegraphics[width=\columnwidth]{results.pdf}
-\caption{\label{fig:types} Definition-baseline top-10 accuracy on the new clues by \emph{suggested} wordplay type (labels not yet hand-checked), with 95\% bootstrap CIs.}
-\end{figure}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrcccc}
+\toprule
+ & & Base & \multicolumn{3}{c}{T5 (+ length filter)} \\
+\cmidrule(lr){4-6}
+Type & $n$ & top-10 & rand. & disj. & disj.\ top-10 \\
+\midrule
+Anagram & 164 & 16.5 & 8.5 & 9.1 & 12.8 \\
+Charade & 572 & 14.2 & 7.0 & 5.2 & 10.3 \\
+Other & 115 & 19.1 & 6.1 & 11.3 & 16.5 \\
+Homophone & 36 & 22.2 & 5.6 & 5.6 & 13.9 \\
+Double def. & 74 & 21.6 & 5.4 & 4.1 & 13.5 \\
+Container & 286 & 13.3 & 3.5 & 4.5 & 8.7 \\
+Deletion & 60 & 11.7 & 1.7 & 3.3 & 10.0 \\
+Hidden word & 67 & 14.9 & 1.5 & 4.5 & 13.4 \\
+Reversal & 34 & 17.6 & 0.0 & 0.0 & 8.8 \\
+\midrule
+All & 1,408 & 15.3 & 5.6 & 5.8 & 11.2 \\
+\bottomrule
+\end{tabular}
+\caption{\label{tab:types} Accuracy (\%) on the new 2026 clues by hand-checked wordplay type, leaving out the 16 unsure clues. Base: definition baseline. T5 columns are top-1 with the length filter, plus top-10 for the disjoint model. Types with fewer than 70 clues have wide intervals.}
+\end{table}
 
-\paragraph{By wordplay type.} Figure~\ref{fig:types} breaks the baseline down by suggested type. Double definitions come out highest (22.5\% top-10 against about 15\% for the other types, though with only 80 clues the interval is wide), which makes sense: both halves of such a clue are definitions, so the baseline's guess at the start or end is right either way. These labels are still unverified, so this is treated only as a check that the analysis pipeline works.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+Version & Type & Metric & Control & Minus & $p$ \\
+\midrule
+full & Anagram & top-1 & 8.8 & 4.4 & 0.06 \\
+ & & top-10 & 12.4 & 8.8 & 0.13 \\
+ & Hidden & top-1 & 4.1 & 6.1 & 1.00 \\
+ & & top-10 & 16.3 & 8.2 & 0.13 \\
+\midrule
+labelled & Anagram & top-1 & 3.5 & 0.9 & 0.25 \\
+ & & top-10 & 4.4 & 1.8 & 0.25 \\
+ & Hidden & top-1 & 4.1 & 2.0 & 1.00 \\
+ & & top-10 & 6.1 & 4.1 & 1.00 \\
+ & Double def. & top-1 & 1.4 & 2.7 & 1.00 \\
+ & & top-10 & 4.1 & 4.1 & 1.00 \\
+\bottomrule
+\end{tabular}
+\caption{\label{tab:heldout} Held-out wordplay types. Accuracy (\%) of T5 on the pure 2026 clues of each type, trained with that type removed (Minus) or with the same number of random clues removed (Control). Top-1 uses the length filter; $p$ is McNemar's exact test. Test sets: 113 anagrams, 49 hidden words, 73 double definitions.}
+\end{table}
+
+\paragraph{By wordplay type.} Table~\ref{tab:types} breaks the results on the new clues down by hand-checked type. T5 is most successful on anagrams (8.5\% and 9.1\%) and on cryptic definitions, which form the bulk of the ``other'' category. In both cases it helps to know a large number of words and phrases. Reversals are never solved, and hidden words and deletions are not much better. For these types the solver has to work with the letters themselves, for example by reading a word backwards or by taking a run of letters out of the clue, and this is exactly what stays hidden from a model that only sees subword tokens. The baseline behaves differently, with its best results on double definitions and homophones (22\% top-10). In a double definition both ends of the clue are plain definitions, so whichever end the baseline picks, it lands on a definition. The homophone figure, on the other hand, rests on only 36 clues. The small types have wide intervals, and only the gaps between the largest groups should be read with much confidence.
+
+\paragraph{Held-out wordplay types.} Table~\ref{tab:heldout} shows what happens when T5 never sees a type during training. For anagrams the direction of the effect is clear. In the full version, the accuracy on anagram clues is halved, from 8.8\% to 4.4\% ($p=0.06$), and in the smaller labelled version it falls from 3.5\% to 0.9\%. Both versions point in the same direction; however, with 113 test clues neither result is significant at the usual level of 0.05, and it is best read as strong evidence rather than as proof. It indicates that anagrams are a skill that T5 picks up from anagram examples, and not a by-product of learning other clues. For hidden words, top-10 accuracy shows the same drop (from 16.3\% to 8.2\%), but top-1 accuracy moves in the opposite direction; with only 49 clues, a single clue moves the accuracy by two points, so this result is inconclusive. Double definitions show no difference at all, but both models are near the floor on this type, and the experiment cannot say anything about it. The smaller labelled training set also lowers every number, which is a reminder that T5 needs a large amount of data before any of these effects can show.
+
+
+\section{Error Analysis}
+\label{sec:errors}
+
+We examined the wrong answers of the disjoint T5 model on the new clues, and those of Qwen with the few-shot prompt. Many of them fall into a small number of clear patterns, which are described below.
+
+\paragraph{T5 finds the definition and ignores the wordplay.} This is a frequent pattern: the model answers with a synonym of the definition that has the right length, but which is not the word built by the wordplay. For example, for ``Highly praise former singer that's not old (5)'' it answers EXTOL instead of EXALT (EX + ALT[o]), and for ``Charm of European road crossing country after taking a spin (7)'' it answers ENCHANT, with the true answer ENAMOUR fourth in its list. In 41 of its 1,327 wrong answers it simply copies a word from the clue, usually the definition itself; ``Maxes out in tests (5)'' gets TESTS instead of the anagram EXAMS, and ``Move beyond bend (4)'' gets BEND instead of TURN. T5 thus often does the definition step and stops there.
+
+\paragraph{The length filter rescues near misses.} In 34 clues the right answer was in the beam, and the filter moved it to the top. For ``Slow to make progress in diary --- lot unhappy (8)'' the first guess was DITHERY and the filtered one DILATORY, and for ``Rambling letters from a supporter (7)'' it was ADAGIO and then TRESTLE. Another 76 answers are in the top 10 without reaching the first place. The model therefore has the right word among its candidates more often than its top-1 accuracy shows.
+
+\paragraph{When lost, T5 invents words from the surface story.} In 365 wrong answers T5 produces something that is not an English word at all, such as ADAGIODELPHIC for ``Got hot, a shame movement (7,5)'' (HASHTAG METOO). Other answers follow the story told by the clue instead of its wordplay; for example, ``Comic jump on sleigh ending in catastrophe (3,4)'' gets ICESTORM rather than BOB HOPE. This is precisely the trap laid by the setter.
+
+\paragraph{Qwen invents the wordplay.} The few-shot explanations of Qwen look like the notes of a solver, but the wordplay in them is made up. The model calls 168 of the 300 new clues anagrams, while only 12\% of the clues really are anagrams, and the letters it claims to rearrange never match. ``Blooming fast car? (5)'' becomes ``anagram (blooming) of CAR'' with the answer RACER, when the answer is LOTUS, and ``Ingredient of soup, a staple food of Italy (5)'' becomes an anagram of ITALIAN, when PASTA is hidden in the clue. The first worked example in the prompt is an anagram, and the model copies this template onto almost every clue. The examples change the form of its answers, but not its reasoning.
+
+\paragraph{What the held-out model loses.} The anagram clues solved by the control model but missed by the minus model are plain anagrams with an obvious indicator, such as ``Ethnic oil works from the Stone Age (9)'' (NEOLITHIC), EXHAUSTING and ABSOLVE. The five clues that the minus model still solves are long and familiar phrases like BREADWINNERS and GO TO PIECES, which it can reach from the definition and from knowing the phrase. This is consistent with the main result: without anagram examples, T5 loses the letter rearranging and keeps only what the definition gives it.
+
 
 \section{Related Work}
 
-\citet{rozner2021decrypting} built the Guardian dataset of 142,380 clues, released it with two splits, and fine-tuned T5 on it. The model was also improved with curriculum learning, where the model practices smaller tasks like unscrambling before seeing real clues. Their main finding was the sharp drop in the model's accuracy on unseen answers.
+The Guardian dataset of 142,380 clues was built by \citet{rozner2021decrypting}, who released it with two splits and fine-tuned T5 on it. The model was also improved with curriculum learning, where the model practises smaller tasks such as unscrambling before it sees real clues. Their main finding was the sharp drop in accuracy on unseen answers.
 
-\citet{efrat2021cryptonite} built Cryptonite, a much bigger benchmark of Times and Telegraph clues. T5-Large stayed under 10\% there. Additionally, they argue that answers seen in training should not appear in the test set. This is a backup dataset.
+\citet{efrat2021cryptonite} built Cryptonite, a much bigger benchmark of clues from the Times and the Telegraph, on which T5-Large stayed under 10\%. In addition, they argue that answers seen in training should not appear in the test set. We considered this dataset as a backup.
 
-\citet{sadallah2024llms} tested general purpose LLMs such as LLaMA2, Mistral and ChatGPT on cryptic clues with zero-shot and few-shot prompts. All of them stayed far below human solvers. The prompts used in this experiment follow a similar design, but with newer models and clues they could not have seen. In a follow up, 
-\citet{sadallah2025challenging} ask why the models fail. They break solving into smaller steps, such as finding the definition and naming the wordplay type. That is the work closest to the second question, and their labeled clues give a way to check the labels.
+\citet{sadallah2024llms} tested general-purpose LLMs such as LLaMA2, Mistral and ChatGPT on cryptic clues with zero-shot and few-shot prompts, and all of them stayed far below human solvers. The prompts used in our experiments follow a similar design, but with newer models and with clues they could not have seen. In a follow-up, \citet{sadallah2025challenging} ask why the models fail, breaking the solving process into smaller steps such as finding the definition and naming the type of wordplay. This is the work closest to our second question, and their labelled clues give a way to check our labels.
 
-\citet{andrews2025reasoning} take a different route. Their LLM proposes answers with explanations, turns each explanation into Python, and keeps an answer only if the code actually produces it. It set a new best result on Cryptonite. Their system shows how far checked reasoning can go, so it works as a ceiling for the step by step prompt.
+\citet{andrews2025reasoning} take a different route: their LLM proposes answers with explanations, turns each explanation into Python code, and keeps an answer only if the code actually produces it. Their system set a new best result on Cryptonite and shows how far checked reasoning can go, so we consider it as a ceiling for the step-by-step prompt.
 
-\citet{wallace2022automated} solve American crosswords, where crossing letters rule out wrong answers. A cryptic clue gets no help like that, which is why one clue is evaluated at a time. Finally, \citet{sainz2023nlp} warn that when a model has seen a benchmark during pretraining, its score is inflated. That warning is the reason the new test set exists.
+\citet{wallace2022automated} solve American crosswords, where the crossing letters rule out wrong answers. A cryptic clue gets no such help, and for this reason each clue is evaluated on its own. Finally, \citet{sainz2023nlp} warn that the score of a model is inflated when the model has seen the benchmark during pretraining; this warning is the reason why the new test set exists.
 
-\section{Timeline}
-\label{sec:timeline}
-\begin{itemize}
-\setlength\itemsep{0pt}
-\item \textbf{Nov 13--16:} train T5 longer (up to 10 epochs, best epoch on validation); add per-type results for T5 and Qwen.
-\item \textbf{Nov 17--22:} hand-check wordplay labels for 1,000 clues (600 new, 400 disjoint); merge types with fewer than 30 clues into ``other''; per-type results.
-\item \textbf{Nov 23--29:} a stronger LLM (free-tier commercial or a larger open model), since Qwen2.5-7B is near zero; old-vs-new comparison; error analysis of 100 wrong answers from the best LLM, including how often it finds the gold definition.
-\item \textbf{Nov 30--Dec 8:} web demo, final report, presentation slides.
-\end{itemize}
+
+\section{Limitations}
+
+All the models used here are small, since everything was run on free GPUs. T5 is close to the floor, so that many of the differences correspond to only a few clues, and the test sets of the per-type and held-out experiments are small; only the held-out anagram result comes near significance. The labels of the 1,016 clues outside the three held-out types were not all checked by hand. Training was run for three epochs while the loss was still falling. With the step-by-step prompt, 126 of the 900 replies reached the limit of 256 tokens before giving a final answer, which slightly understates the performance of this prompt. In addition, greedy decoding in 4-bit with batches is not exactly repeatable, and the Qwen numbers moved by up to two clues between the milestone run and the final one. A stronger LLM and longer training of T5 are the natural next steps.
+
+
+\section{Conclusion}
+
+Cryptic clues are still hard for the models that fit on free hardware. A prompted 7B model solves almost none of them and ignores the letter count. Fine-tuned T5 solves about one clue in twenty, mostly by finding the definition and guessing a synonym, and its memorisation advantage on the random split disappears on the clues published in 2026. The type it handles best, anagrams, depends on seeing anagram examples during training, since removing them roughly halves its accuracy on that type. The types that require operations on letters, such as reversals and hidden words, stay close to zero.
+
 
 \bibliographystyle{acl_natbib}
 \bibliography{references}
@@ -157,11 +226,11 @@ T5-base (train=disjoint) & -- &  & 1.8 & [1.0, 2.6] & 3.4 & [2.5, 4.4] \\
 \quad + length filter & -- &  & 3.4 & [2.3, 4.5] & 5.8 & [4.6, 7.0] \\
 \midrule
 Qwen2.5-7B zero-shot ($n$=300) & 0.3 & [0.0, 1.0] & 1.0 & [0.0, 2.3] & 1.3 & [0.3, 3.0] \\
-Qwen2.5-7B few-shot ($n$=300) & 0.3 & [0.0, 1.0] & 0.0 & [0.0, 0.0] & 1.0 & [0.0, 2.0] \\
-Qwen2.5-7B step-by-step ($n$=300) & 0.7 & [0.0, 1.7] & 0.3 & [0.0, 1.0] & 0.3 & [0.0, 1.0] \\
+Qwen2.5-7B few-shot ($n$=300) & 0.3 & [0.0, 1.0] & 0.3 & [0.0, 1.0] & 0.7 & [0.0, 1.7] \\
+Qwen2.5-7B step-by-step ($n$=300) & 0.0 & [0.0, 0.0] & 0.0 & [0.0, 0.0] & 1.0 & [0.0, 2.3] \\
 \bottomrule
 \end{tabular}
-\caption{\label{tab:full} Exact-match accuracy (\%) with 95\% bootstrap CIs. Random and Disjoint: 1,000-clue samples of the Guardian test sets. New: the 1,424 scraped clues from October--November 2026. T5: 3 epochs, top-1 of 10 beams, with and without the length filter. Qwen2.5-7B: 300 clues per test set.}
+\caption{\label{tab:full} Exact-match accuracy (\%) with 95\% bootstrap CIs. Random and Disjoint: 1,000-clue samples of the Guardian test sets. New: the 1,424 scraped clues from October--November 2026. T5: 3 epochs, top-1 of 10 beams, with and without the length filter. Qwen2.5-7B: 300 clues per test set, final run.}
 \end{table}
 
 \end{document}
